@@ -1,5 +1,5 @@
-// 電波がなくても開けるように、アプリのファイルを端末に保存しておく
-const CACHE = 'kakeibo-v1';
+﻿// Keep the app's files on the device so it opens without a connection
+const CACHE = 'kakeibo-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -14,7 +14,7 @@ self.addEventListener('activate', e => {
   );
 });
 
-// まずネットから最新版を取り、つながらないときは保存しておいた版を使う
+// Network first for the latest version; fall back to the saved copy when offline
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
